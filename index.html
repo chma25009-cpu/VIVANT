@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>別班適性診断 | CLASSIFIED</title>
+  <style>
+    :root {
+      --bg: #101114;
+      --panel: #191b20;
+      --panel2: #22252b;
+      --gold: #c8a96b;
+      --gold-light: #e7d3a2;
+      --red: #8d292d;
+      --text: #eeeae1;
+      --muted: #aaa69d;
+      --line: rgba(200,169,107,.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(ellipse at 50% 0%, #29231c 0%, var(--bg) 55%);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      letter-spacing: .04em;
+    }
+    .shell { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+    header { text-align: center; padding: 24px 12px 26px; border-bottom: 1px solid var(--line); }
+    .classification { color: var(--red); font-size: 11px; letter-spacing: .28em; font-weight: 800; }
+    h1 { margin: 13px 0 7px; color: var(--gold-light); font-family: Georgia, serif; font-size: clamp(30px, 7vw, 48px); letter-spacing: .12em; }
+    .subtitle { color: var(--muted); font-size: 12px; letter-spacing: .18em; }
+    .stamp { display: inline-block; margin-top: 18px; padding: 5px 13px; border: 1px solid var(--red); color: #d58b8d; font-size: 11px; letter-spacing: .2em; transform: rotate(-2deg); }
+    main { padding-top: 26px; }
+    .intro, .quiz-card, .result-card { background: linear-gradient(145deg, rgba(35,37,43,.96), rgba(22,24,29,.98)); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 18px 45px rgba(0,0,0,.25); }
+    .intro { padding: 25px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .2em; margin-bottom: 12px; }
+    .intro h2 { font-size: 21px; margin: 0 0 12px; font-weight: 600; }
+    p { line-height: 1.9; }
+    .intro p { color: #c9c5bc; font-size: 14px; margin: 0 0 18px; }
+    .notice { border-left: 3px solid var(--red); padding: 9px 13px; color: var(--muted); font-size: 11px; line-height: 1.8; background: rgba(141,41,45,.08); }
+    button { font: inherit; cursor: pointer; }
+    .primary { width: 100%; margin-top: 22px; border: 1px solid var(--gold); background: linear-gradient(110deg, #8f713e, #c8a96b); color: #171614; padding: 15px 20px; font-weight: 800; letter-spacing: .16em; transition: filter .2s, transform .2s; }
+    .primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .quiz-card, .result-card { padding: clamp(20px, 5vw, 34px); }
+    .topline { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .progress { height: 3px; background: #3a3b3e; margin: 14px 0 28px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+    .category { color: var(--gold); font-size: 12px; letter-spacing: .22em; margin-bottom: 14px; }
+    .question { font-size: clamp(20px, 5vw, 27px); line-height: 1.6; margin: 0 0 25px; font-weight: 600; }
+    .answers { display: grid; gap: 11px; }
+    .answer { text-align: left; color: var(--text); background: var(--panel2); border: 1px solid #414149; padding: 15px 16px; border-radius: 3px; line-height: 1.6; transition: border-color .2s, background .2s; }
+    .answer:hover, .answer:focus-visible { border-color: var(--gold); background: #302d27; outline: none; }
+    .answer.selected { border-color: var(--gold); background: #3a3225; }
+    .answer .letter { color: var(--gold); display: inline-block; width: 27px; font-family: Georgia, serif; }
+    .next-row { display: flex; justify-content: flex-end; margin-top: 22px; }
+    .next { border: 1px solid var(--gold); background: transparent; color: var(--gold-light); padding: 11px 24px; letter-spacing: .12em; }
+    .next:disabled { opacity: .35; cursor: not-allowed; }
+    .result-card { text-align: center; }
+    .result-label { color: var(--gold); font-size: 11px; letter-spacing: .25em; }
+    .result-card h2 { color: var(--gold-light); font-size: 24px; font-weight: 500; margin: 12px 0 4px; }
+    .score { font-family: Georgia, serif; font-size: clamp(64px, 16vw, 100px); line-height: 1.15; color: var(--gold-light); margin: 14px 0 0; }
+    .score small { font-size: 28px; }
+    .rank { display: inline-block; margin: 10px 0 18px; padding: 7px 18px; border: 1px solid var(--red); color: #e1a1a1; letter-spacing: .18em; font-size: 12px; }
+    .comment { max-width: 520px; margin: 0 auto 24px; color: #d4d0c7; }
+    .result-note { text-align: left; margin-top: 22px; }
+    .secondary { margin-top: 22px; width: 100%; padding: 13px; color: var(--gold-light); background: transparent; border: 1px solid var(--line); letter-spacing: .12em; }
+    .hidden { display: none; }
+    footer { text-align: center; margin-top: 28px; color: #77746e; font-size: 10px; letter-spacing: .12em; line-height: 1.8; }
+    @media (max-width: 480px) { .shell { width: min(100% - 22px, 760px); padding-top: 12px; } header { padding-top: 20px; } .intro { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="classification">TOP SECRET / INTERNAL USE ONLY</div>
+      <h1>別班適性診断</h1>
+      <div class="subtitle">ARE YOU A MEMBER OF BEPPAN?</div>
+      <div class="stamp">極秘調査資料</div>
+    </header>
+
+    <main>
+      <section class="intro" id="intro">
+        <div class="eyebrow">MISSION BRIEFING</div>
+        <h2>あなたに、別班の適性はあるか。</h2>
+        <p>時間感覚、秘密主義、判断力、観察力――。10の質問に答えて、あなたの「別班適性」を診断します。</p>
+        <div class="notice">※この診断はドラマ『VIVANT』をモチーフにした娯楽コンテンツです。実際の別班への所属や、現実の諜報機関との関係を判定するものではありません。結果はあくまで架空の適性スコアです。</div>
+        <button class="primary" id="startBtn">調査を開始する</button>
+      </section>
+
+      <section class="quiz-card hidden" id="quiz">
+        <div class="topline"><span>PERSONNEL ASSESSMENT</span><span id="counter">01 / 10</span></div>
+        <div class="progress"><div class="progress-fill" id="progress"></div></div>
+        <div class="category" id="category"></div>
+        <h2 class="question" id="question"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="next-row"><button class="next" id="nextBtn" disabled>次へ進む →</button></div>
+      </section>
+
+      <section class="result-card hidden" id="result">
+        <div class="result-label">ASSESSMENT COMPLETE</div>
+        <h2>あなたの別班適性</h2>
+        <div class="score"><span id="score">0</span><small>%</small></div>
+        <div class="rank" id="rank"></div>
+        <p class="comment" id="comment"></p>
+        <div class="notice result-note">この数値は回答内容をもとにした、ゲーム上の「別班適性スコア」です。実際の所属確率ではありません。</div>
+        <button class="secondary" id="retryBtn">もう一度診断する</button>
+      </section>
+    </main>
+    <footer>CONFIDENTIAL • FICTIONAL PERSONALITY TEST<br>THIS SITE IS AN UNOFFICIAL FAN-MADE ENTERTAINMENT PROJECT</footer>
+  </div>
+
+  <script>
+    const questions = [
+      { category: "時間感覚", question: "約束の時間をどの程度守る？", answers: [
+        ["遅刻はほとんどしない。余裕を持って到着する", 3],
+        ["基本的には守る。たまにギリギリになる", 2],
+        ["遅刻することが時々ある", 1],
+        ["時間はわりとルーズな方だ", 0]
+      ]},
+      { category: "秘密主義", question: "自分のことを他人にどれくらい話す？", answers: [
+        ["必要なこと以外はあまり話さない", 3],
+        ["相手や内容によって話すことを選ぶ", 2],
+        ["聞かれたらだいたい何でも話す", 1],
+        ["自分のことを話すのが大好き", 0]
+      ]},
+      { category: "学歴・知識", question: "新しい知識を身につけるのは得意？", answers: [
+        ["知らない分野でも短時間で要点をつかめる", 3],
+        ["興味があれば積極的に学ぶ", 2],
+        ["必要に迫られれば勉強する", 1],
+        ["新しいことを覚えるのは少し苦手", 0]
+      ]},
+      { category: "判断力", question: "突然の予定変更にどう対応する？", answers: [
+        ["すぐに状況を整理して代案を考える", 3],
+        ["少し驚くが、切り替えて対応する", 2],
+        ["誰かの指示や助言を待つことが多い", 1],
+        ["予定が崩れるとかなり混乱する", 0]
+      ]},
+      { category: "観察力", question: "人の小さな変化に気づく？", answers: [
+        ["表情や声の調子、持ち物の変化によく気づく", 3],
+        ["髪型や服装など、目立つ変化には気づく", 2],
+        ["言われて初めて気づくことが多い", 1],
+        ["あまり人の変化を気にしていない", 0]
+      ]},
+      { category: "冷静さ", question: "トラブル時に落ち着いていられる？", answers: [
+        ["まず冷静に状況を把握できる", 3],
+        ["内心焦るが、表にはあまり出さない", 2],
+        ["焦ってしまい、判断に時間がかかる", 1],
+        ["慌ててしまい、何からすべきか分からなくなる", 0]
+      ]},
+      { category: "協調性", question: "集団の中でどんな役割になる？", answers: [
+        ["全体を見て、必要なら自然に指揮をとる", 3],
+        ["周囲をサポートして物事を進める", 2],
+        ["自分の担当に集中する", 1],
+        ["集団行動より一人で動く方が好き", 0]
+      ]},
+      { category: "計画性", question: "先のことを考えて準備する？", answers: [
+        ["複数の展開を想定して準備する", 3],
+        ["重要な予定には事前に準備する", 2],
+        ["直前になってから準備することが多い", 1],
+        ["その場の流れで行動することが多い", 0]
+      ]},
+      { category: "好奇心", question: "知らないことを調べるのが好き？", answers: [
+        ["気になったら納得するまで調べる", 3],
+        ["興味のあることはよく調べる", 2],
+        ["必要なときだけ調べる", 1],
+        ["あまり自分から調べない", 0]
+      ]},
+      { category: "柔軟性", question: "想定外の出来事を楽しめる？", answers: [
+        ["むしろ面白い。状況に合わせて動くのが得意", 3],
+        ["最初は戸惑うが、慣れれば楽しめる", 2],
+        ["できれば予定通りに進めたい", 1],
+        ["想定外のことはかなり苦手", 0]
+      ]}
+    ];
+
+    let current = 0;
+    let selected = null;
+    let total = 0;
+    const $ = id => document.getElementById(id);
+
+    function showQuestion() {
+      selected = null;
+      const q = questions[current];
+      $("counter").textContent = `${String(current + 1).padStart(2, "0")} / ${questions.length}`;
+      $("progress").style.width = `${(current / questions.length) * 100}%`;
+      $("category").textContent = `FILE ${String(current + 1).padStart(2, "0")}  /  ${q.category}`;
+      $("question").textContent = q.question;
+      $("answers").innerHTML = "";
+      $("nextBtn").disabled = true;
+      $("nextBtn").textContent = current === questions.length - 1 ? "結果を見る →" : "次へ進む →";
+      q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.innerHTML = `<span class="letter">${String.fromCharCode(65 + index)}</span>`;
+        const label = document.createTextNode(answer[0]);
+        button.appendChild(label);
+        button.addEventListener("click", () => {
+          selected = index;
+          document.querySelectorAll(".answer").forEach(el => el.classList.remove("selected"));
+          button.classList.add("selected");
+          $("nextBtn").disabled = false;
+        });
+        $("answers").appendChild(button);
+      });
+    }
+
+    function showResult() {
+      const score = Math.round((total / (questions.length * 3)) * 100);
+      $("quiz").classList.add("hidden");
+      $("result").classList.remove("hidden");
+      $("progress").style.width = "100%";
+      $("score").textContent = score;
+      let rank, comment;
+      if (score >= 85) {
+        rank = "Sランク — 極めて高い適性";
+        comment = "状況判断、観察、準備のバランスが優秀。あなたには極秘任務の適性がある……かもしれない。くれぐれも目立ちすぎないように。";
+      } else if (score >= 65) {
+        rank = "Aランク — 高い適性";
+        comment = "なかなかの素質。冷静さと柔軟性を兼ね備えたタイプ。いざという時に頼りにされそうだ。";
+      } else if (score >= 40) {
+        rank = "Bランク — 平均的な適性";
+        comment = "素質は十分にありそう。経験を積めば、思わぬ能力が開花するかもしれない。";
+      } else {
+        rank = "Cランク — 要訓練";
+        comment = "今のところは一般人寄り。まずは時間厳守と観察力から鍛えてみよう。日常にこそ訓練の機会はある。";
+      }
+      $("rank").textContent = rank;
+      $("comment").textContent = comment;
+    }
+
+    $("startBtn").addEventListener("click", () => {
+      $("intro").classList.add("hidden");
+      $("quiz").classList.remove("hidden");
+      current = 0; total = 0;
+      showQuestion();
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (selected === null) return;
+      total += questions[current].answers[selected][1];
+      current++;
+      if (current < questions.length) showQuestion();
+      else showResult();
+    });
+    $("retryBtn").addEventListener("click", () => {
+      $("result").classList.add("hidden");
+      $("intro").classList.remove("hidden");
+      current = 0; total = 0;
+    });
+  </script>
+</body>
+</html>
