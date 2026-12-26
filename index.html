@@ -1,423 +1,1011 @@
-
+以下を index.html に丸ごと貼り替えてください。
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
-<title>別班候補者選抜システム | CLASSIFIED</title>
+<meta name="theme-color" content="#090909">
+<title>別班候補者選抜 | VIVANT</title>
 
+<!-- GoatCounter アクセス解析 -->
 <script data-goatcounter="https://25009.goatcounter.com/count"
-async src="//gc.zgo.at/count.js"></script>
+        async src="//gc.zgo.at/count.js"></script>
 
 <style>
 :root {
-  --bg:#101114;
-  --panel:#191b20;
-  --panel2:#24262c;
-  --gold:#c8a96b;
-  --light:#ead9ae;
-  --red:#9e3035;
-  --text:#eeeae1;
-  --muted:#aaa69d;
-  --line:rgba(200,169,107,.3);
+  --gold: #c9a64c;
+  --gold-light: #f0d78a;
+  --red: #9d2020;
+  --bg: #090909;
+  --panel: #151515;
+  --text: #e8e5dc;
+  --muted: #99958b;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;color:var(--text);
-  background:radial-gradient(ellipse at top,#30271d,var(--bg) 58%);
-  font-family:"Yu Gothic",Meiryo,sans-serif;
-  letter-spacing:.04em;
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at top, #292116 0%, #101010 40%, #050505 100%);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
 }
-.shell{width:min(760px,calc(100% - 28px));margin:auto;padding:25px 0 45px}
-header{text-align:center;padding:25px 10px;border-bottom:1px solid var(--line)}
-.classification{font-size:11px;color:#c56e70;letter-spacing:.3em;font-weight:bold}
-h1{font-family:Georgia,serif;color:var(--light);font-size:clamp(27px,6vw,43px);letter-spacing:.1em;margin:15px 0}
-.subtitle{font-size:11px;color:var(--muted);letter-spacing:.2em}
-.stamp{display:inline-block;border:1px solid var(--red);color:#d58b8d;padding:6px 15px;margin-top:18px;font-size:11px;transform:rotate(-2deg)}
-main{padding-top:25px}
-.card{
- background:linear-gradient(145deg,#24262b,#17191e);
- border:1px solid var(--line);padding:clamp(20px,5vw,32px);
- box-shadow:0 15px 40px #0005;
+.container {
+  width: min(760px, 92%);
+  margin: 0 auto;
+  padding: 35px 0 65px;
 }
-.eyebrow,.category,.result-label{color:var(--gold);font-size:11px;letter-spacing:.22em;margin-bottom:15px}
-h2{font-weight:500}
-p{line-height:1.9}
-.intro p{color:#ccc7bd;font-size:14px}
-.notice{border-left:3px solid var(--red);padding:10px 13px;background:#8d292d12;color:var(--muted);font-size:11px;line-height:1.8}
-button{font:inherit;cursor:pointer}
-.primary{
- width:100%;margin-top:22px;padding:16px;
- border:1px solid var(--gold);
- background:linear-gradient(110deg,#8f713e,#c8a96b);
- color:#171614;font-weight:bold;letter-spacing:.15em;
+header {
+  text-align: center;
+  padding: 25px 0 30px;
+  border-bottom: 1px solid #66532b;
+  margin-bottom: 30px;
 }
-.primary:hover{filter:brightness(1.15)}
-.topline{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.progress{height:3px;background:#3a3b3e;margin:15px 0 28px}
-.progress-fill{height:100%;background:var(--gold);width:0;transition:.3s}
-.question{font-size:clamp(19px,5vw,26px);line-height:1.6;margin:0 0 24px}
-.answers{display:grid;gap:11px}
-.answer{
- text-align:left;color:var(--text);background:var(--panel2);
- border:1px solid #414149;padding:15px;border-radius:3px;line-height:1.7;
+.logo {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 7px;
+  margin-bottom: 18px;
 }
-.answer:hover,.answer.selected{border-color:var(--gold);background:#393124}
-.answer .letter{color:var(--gold);display:inline-block;width:28px;font-family:Georgia}
-.next-row{display:flex;justify-content:flex-end;margin-top:22px}
-.next,.secondary{
- border:1px solid var(--gold);background:transparent;
- color:var(--light);padding:12px 24px;letter-spacing:.1em;
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 7vw, 52px);
+  letter-spacing: 5px;
+  color: var(--gold-light);
+  margin: 0;
+  text-shadow: 0 0 20px #9b792e55;
 }
-.next:disabled{opacity:.3;cursor:not-allowed}
-.hidden{display:none!important}
-.result-card{text-align:center}
-.score{font-family:Georgia;font-size:80px;color:var(--light);margin:15px}
-.score small{font-size:25px}
-.rank{display:inline-block;border:1px solid var(--red);color:#e1a1a1;padding:8px 20px;margin:10px}
-.comment{max-width:530px;margin:15px auto 25px;color:#d4d0c7}
-.profile{text-align:left;border:1px solid var(--line);padding:18px;margin-top:25px}
-.profile div{padding:9px 0;border-bottom:1px solid #ffffff13;font-size:13px;line-height:1.7}
-.profile strong{color:var(--gold);font-weight:normal}
-.secondary{width:100%;margin-top:22px}
-footer{text-align:center;color:#77746e;font-size:10px;margin-top:25px;line-height:1.8}
-@media(max-width:480px){.shell{padding-top:10px}}
+.subtitle {
+  color: #c7b98e;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.classified {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: #e56a6a;
+  padding: 5px 14px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 22px;
+}
+.panel {
+  background: linear-gradient(145deg, #1a1a1a, #101010);
+  border: 1px solid #4b4029;
+  padding: clamp(20px, 5vw, 36px);
+  box-shadow: 0 12px 40px #0009;
+}
+h2 {
+  color: var(--gold-light);
+  font-size: 21px;
+  letter-spacing: 2px;
+  margin: 0 0 20px;
+}
+p {
+  line-height: 1.9;
+  color: #c5c1b7;
+  font-size: 14px;
+}
+.notice {
+  border-left: 3px solid var(--red);
+  padding: 10px 15px;
+  margin: 22px 0;
+  background: #251515;
+  color: #d7c8b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.primary {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--gold);
+  background: linear-gradient(100deg, #806126, #c9a64c, #806126);
+  color: #100e09;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .2s;
+}
+.primary:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: #39352c;
+  margin-bottom: 30px;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width .3s;
+}
+.category {
+  color: #d5ad56;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.question-number {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.question {
+  font-size: clamp(17px, 4vw, 21px);
+  line-height: 1.8;
+  color: #f0eee8;
+  margin-bottom: 25px;
+}
+.answers {
+  display: grid;
+  gap: 11px;
+}
+.answer {
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border: 1px solid #494235;
+  background: #171717;
+  color: #e6e1d5;
+  font-size: 14px;
+  line-height: 1.7;
+  cursor: pointer;
+  transition: .2s;
+}
+.answer:hover {
+  border-color: var(--gold);
+  background: #292317;
+  color: var(--gold-light);
+}
+.answer:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+.answer .letter {
+  color: var(--gold);
+  font-weight: bold;
+  display: inline-block;
+  width: 27px;
+}
+.hidden { display: none !important; }
+.result-score {
+  text-align: center;
+  padding: 20px 0 28px;
+}
+.score-label {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+.score {
+  font-family: Georgia, serif;
+  font-size: clamp(65px, 16vw, 100px);
+  color: var(--gold-light);
+  line-height: 1.2;
+  margin: 10px 0;
+  text-shadow: 0 0 25px #c9a64c44;
+}
+.score small {
+  font-size: 25px;
+}
+.result-type {
+  color: #e6d3a0;
+  font-size: 20px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+}
+.result-description {
+  text-align: center;
+  margin: 20px 0 30px;
+}
+.section-title {
+  border-bottom: 1px solid #65522d;
+  padding-bottom: 10px;
+  margin: 30px 0 18px;
+  color: var(--gold-light);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+.category-result {
+  margin: 15px 0;
+}
+.category-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.category-head span:last-child {
+  color: var(--gold);
+}
+.meter {
+  height: 7px;
+  background: #37332c;
+}
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #806126, #e0c16d);
+}
+.report {
+  background: #101010;
+  border: 1px solid #3d3526;
+  padding: 20px;
+  line-height: 1.9;
+  color: #c9c4b8;
+  font-size: 13px;
+}
+.stamp {
+  border: 2px solid #a12b2b;
+  color: #d65a5a;
+  display: inline-block;
+  padding: 8px 18px;
+  transform: rotate(-4deg);
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 10px 0 20px;
+}
+footer {
+  text-align: center;
+  color: #68645b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+@media(max-width: 480px) {
+  .container { padding-top: 15px; }
+  header { padding-top: 20px; }
+  .panel { padding: 20px 16px; }
+  .answer { padding: 14px 12px; }
+}
 </style>
 </head>
 
 <body>
-<div class="shell">
+<div class="container">
 
 <header>
- <div class="classification">TOP SECRET / PERSONNEL DIVISION</div>
- <h1>別班候補者選抜</h1>
- <div class="subtitle">CLASSIFIED PERSONNEL IDENTIFICATION SYSTEM</div>
- <div class="stamp">機密調査資料</div>
+  <div class="logo">JAPAN INTELLIGENCE SERVICE</div>
+  <h1>VIVANT</h1>
+  <div class="subtitle">別班候補者選抜プログラム</div>
+  <div class="classified">CLASSIFIED · TOP SECRET</div>
 </header>
 
-<main>
-
-<section class="card intro" id="intro">
- <div class="eyebrow">CONFIDENTIAL BRIEFING</div>
- <h2>候補者評価プログラム</h2>
- <p>
- 本システムは、行動特性・判断傾向・経験・知識への関心などを
- 多角的に分析する架空の選抜シミュレーションです。
- </p>
- <div class="notice">
- 調査対象者は全15問に回答してください。回答内容によって評価結果が変化します。
- 本プログラムは娯楽目的の架空シミュレーションであり、
- 実在の諜報機関への所属や適性を判定するものではありません。
- </div>
- <button class="primary" id="startBtn">調査を開始する</button>
+<!-- INTRO -->
+<section id="intro" class="panel">
+  <h2>候補者適性選抜</h2>
+  <p>
+    あなたの行動特性、精神力、判断力、経験を分析し、
+    別班候補者としての総合適性を評価します。
+  </p>
+  <p>
+    本プログラムでは、規律性・忠誠心・忍耐力などの内面的な特性から、
+    行動範囲・海外経験・歴史文化への関心まで、11分野を確認します。
+  </p>
+  <div class="notice">
+    【選抜に関する注意】<br>
+    全33問・所要時間の目安は5〜10分です。各質問について、
+    最も自分に近い回答を選択してください。
+    回答は途中で戻れません。
+  </div>
+  <button class="primary" onclick="startQuiz()">選抜を開始する</button>
+</section>
+<!-- MEMORY INTRO -->
+<section id="memory-intro" class="panel hidden">
+  <h2>第1試験：記憶力測定</h2>
+  <p>これから表示される8桁の数字を記憶してください。</p>
+  <p>表示時間は15秒です。数字は消えた後、全33問の回答終了後に再び質問されます。</p>
+  <div class="notice">メモやスクリーンショットを使わず、記憶してください。</div>
+  <button class="primary" onclick="beginMemory()">記憶試験を開始する</button>
 </section>
 
-<section class="card hidden" id="quiz">
- <div class="topline">
-  <span>PERSONNEL ASSESSMENT</span>
-  <span id="counter">01 / 15</span>
- </div>
- <div class="progress"><div class="progress-fill" id="progress"></div></div>
- <div class="category" id="category"></div>
- <h2 class="question" id="question"></h2>
- <div class="answers" id="answers"></div>
- <div class="next-row">
-  <button class="next" id="nextBtn" disabled>次へ進む →</button>
- </div>
+<!-- MEMORY DISPLAY -->
+<section id="memory-display" class="panel hidden">
+  <div class="category">MEMORY TRAINING</div>
+  <h2>次の数字を記憶せよ</h2>
+  <div id="memory-number" style="
+    text-align:center;
+    font-size:clamp(32px,9vw,55px);
+    letter-spacing:8px;
+    color:#f0d78a;
+    padding:30px 0;
+    font-family:Georgia,serif;">
+  </div>
+  <div style="text-align:center;color:#c9a64c;font-size:18px">
+    残り <span id="memory-timer">15</span> 秒
+  </div>
+  <div class="progress-track" style="margin-top:20px">
+    <div class="progress-bar" id="memory-progress" style="width:100%"></div>
+  </div>
 </section>
 
-<section class="card result-card hidden" id="result">
- <div class="result-label">ASSESSMENT COMPLETED</div>
- <h2>候補者評価報告書</h2>
- <div class="score"><span id="score">0</span><small>%</small></div>
- <div class="rank" id="rank"></div>
- <p class="comment" id="comment"></p>
+<!-- MEMORY TEST -->
+<section id="memory-test" class="panel hidden">
+  <div class="category">FINAL MEMORY TEST</div>
+  <h2>最終試験：記憶力確認</h2>
+  <p>最初に表示された8桁の数字を入力してください。</p>
+  <p>順番も含めて正確に回答してください。</p>
 
- <div class="profile">
-  <div><strong>PERSONNEL TYPE</strong><br><span id="type"></span></div>
-  <div><strong>BEHAVIORAL PROFILE</strong><br><span id="behavior"></span></div>
-  <div><strong>FIELD EXPERIENCE</strong><br><span id="experience"></span></div>
-  <div><strong>FINAL REPORT</strong><br><span id="report"></span></div>
- </div>
-
- <div class="notice" style="text-align:left;margin-top:20px">
- この評価は回答に基づく架空のゲームスコアです。
- 現実の人物の所属・思想・能力を判定するものではありません。
- </div>
- <button class="secondary" id="retryBtn">再調査を実施する</button>
+  <input
+    id="memory-answer"
+    type="text"
+    inputmode="numeric"
+    maxlength="8"
+    placeholder="8桁の数字を入力"
+    autocomplete="off"
+    style="
+      width:100%;
+      padding:17px;
+      margin-top:15px;
+      background:#090909;
+      border:1px solid #c9a64c;
+      color:#f0d78a;
+      font-size:24px;
+      letter-spacing:5px;
+      text-align:center;
+    "
+  >
+  <button class="primary" onclick="submitMemory()">回答を確定する</button>
 </section>
 
-</main>
+<!-- QUIZ -->
+<section id="quiz" class="panel hidden">
+  <div class="progress-info">
+    <span id="progress-text">QUESTION 01 / 33</span>
+    <span id="progress-percent">3%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+  <div class="category" id="category"></div>
+  <div class="question-number" id="question-number"></div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="panel hidden">
+  <div class="result-score">
+    <div class="score-label">CANDIDATE EVALUATION</div>
+    <div class="score"><span id="score">0</span><small>点</small></div>
+    <div class="result-type" id="result-type"></div>
+  </div>
+
+  <div style="text-align:center">
+    <div class="stamp" id="stamp">EVALUATION COMPLETE</div>
+  </div>
+
+  <p class="result-description" id="result-description"></p>
+
+  <div class="section-title">分野別評価</div>
+  <div id="category-results"></div>
+
+  <div class="section-title">選抜評価レポート</div>
+  <div class="report" id="report"></div>
+
+  <div class="notice">
+    この診断はVIVANTの世界観を楽しむための架空のシミュレーションです。
+    現実の採用・人物評価・組織への所属判定を行うものではありません。
+  </div>
+
+  <button class="primary" onclick="location.reload()">もう一度選抜を受ける</button>
+</section>
 
 <footer>
-CONFIDENTIAL • FICTIONAL SIMULATION<br>
-UNOFFICIAL VIVANT FAN-MADE PROJECT
+  VIVANT · FICTIONAL CANDIDATE SELECTION SYSTEM
 </footer>
-
 </div>
 
 <script>
 const questions = [
-{
-category:"行動特性",
-question:"予定していた行動が突然変更された場合、どうする？",
-answers:[
-["状況を整理して代替案を考える",3],
-["周囲と相談して対応する",2],
-["指示が出るまで待つ",1],
-["かなり戸惑ってしまう",0]
-]},
-{
-category:"生活圏・移動経験",
-question:"これまでに生活したことのある地域は？",
-answers:[
-["複数の都道府県・地域にまたがる",3],
-["同じ都道府県内で複数の地域",2],
-["ほぼ同じ地域で生活してきた",1],
-["生活圏はかなり限られている",0]
-]},
-{
-category:"生活圏・移動経験",
-question:"国内で訪れたことのある都道府県は？",
-answers:[
-["30以上",3],
-["15〜29",2],
-["5〜14",1],
-["4以下",0]
-]},
-{
-category:"海外経験",
-question:"海外に行った経験は？",
-answers:[
-["複数の国・地域に行った",3],
-["海外に1〜2回行った",2],
-["海外経験はないが興味がある",1],
-["海外にあまり興味がない",0]
-]},
-{
-category:"海外経験",
-question:"飛行機での長時間移動についてどう感じる？",
-answers:[
-["特に抵抗はない",3],
-["多少疲れるが問題ない",2],
-["少し不安がある",1],
-["できれば避けたい",0]
-]},
-{
-category:"海外経験",
-question:"知らない土地で一人で行動することについて？",
-answers:[
-["むしろ楽しめる",3],
-["必要なら問題なく行動できる",2],
-["少し不安がある",1],
-["できれば誰かと一緒がいい",0]
-]},
-{
-category:"判断力",
-question:"初めて訪れた場所で道に迷ったら？",
-answers:[
-["地図や周囲の情報から自分で判断する",3],
-["人に尋ねながら進む",2],
-["スマートフォンの案内に従う",1],
-["その場で困ってしまう",0]
-]},
-{
-category:"観察力",
-question:"人の小さな変化に気づくことは？",
-answers:[
-["表情や声の変化にもよく気づく",3],
-["髪型や服装などには気づく",2],
-["言われて初めて気づくことが多い",1],
-["あまり意識していない",0]
-]},
-{
-category:"文化・歴史への関心",
-question:"日本の歴史や伝統文化への関心は？",
-answers:[
-["自分で調べたり現地を訪れたりする",3],
-["興味があり、時々調べる",2],
-["学校などで学んだ程度",1],
-["あまり関心がない",0]
-]},
-{
-category:"文化・歴史への関心",
-question:"神社や寺院を訪れる頻度は？",
-answers:[
-["月に数回以上",3],
-["月に1回程度",2],
-["年に数回程度",1],
-["ほとんど訪れない",0]
-]},
-{
-category:"文化・歴史への関心",
-question:"日本の伝統行事や地域の祭りへの参加は？",
-answers:[
-["積極的に参加する",3],
-["機会があれば参加する",2],
-["誘われれば参加する",1],
-["ほとんど参加しない",0]
-]},
-{
-category:"計画性",
-question:"旅行や遠出の準備はどうする？",
-answers:[
-["複数の経路や予定を事前に考える",3],
-["主要な予定だけ決めておく",2],
-["直前に準備する",1],
-["ほぼ行き当たりばったり",0]
-]},
-{
-category:"秘密保持",
-question:"他人から聞いた秘密についてどうする？",
-answers:[
-["本人の許可なく他人には話さない",3],
-["内容によって話す相手を選ぶ",2],
-["親しい人には話してしまうことがある",1],
-["あまり気にせず話す",0]
-]},
-{
-category:"柔軟性",
-question:"初めての環境に入ったときは？",
-answers:[
-["すぐに状況を把握して適応する",3],
-["少し時間があれば慣れる",2],
-["慣れるまで時間がかかる",1],
-["環境の変化は苦手",0]
-]},
-{
-category:"判断力",
-question:"重要な判断を迫られたとき、最も重視するのは？",
-answers:[
-["事実と情報を整理して判断する",3],
-["経験や直感を参考にする",2],
-["周囲の意見を重視する",1],
-["判断を先送りにすることが多い",0]
-]}
+  // 1 規律性
+  {
+    category:"規律性",
+    question:"集合時間が10時の場合、あなたの行動に最も近いものは？",
+    answers:[
+      ["10分前には到着する",3],
+      ["5分前には到着する",2],
+      ["時間ちょうどに到着する",1],
+      ["多少遅れても問題ないと考える",0]
+    ]
+  },
+  {
+    category:"規律性",
+    question:"自分で決めた目標やルールを守ることについて、あなたは？",
+    answers:[
+      ["どんな状況でも基本的に守る",3],
+      ["できる限り守る",2],
+      ["状況によって変更する",1],
+      ["気分によって続かないことが多い",0]
+    ]
+  },
+  {
+    category:"規律性",
+    question:"面倒でも決められた手順を守る必要があるときは？",
+    answers:[
+      ["必ず手順どおりに進める",3],
+      ["効率を考えながら守る",2],
+      ["必要な部分だけ守る",1],
+      ["結果が同じなら手順は気にしない",0]
+    ]
+  },
+
+  // 2 忠誠心
+  {
+    category:"忠誠心",
+    question:"仲間が困難な状況に陥ったとき、あなたは？",
+    answers:[
+      ["最後まで支える",3],
+      ["できる範囲で協力する",2],
+      ["状況を見て判断する",1],
+      ["自分への影響を優先する",0]
+    ]
+  },
+  {
+    category:"忠誠心",
+    question:"チームで引き受けた役割について、あなたは？",
+    answers:[
+      ["最後まで責任を持ってやり遂げる",3],
+      ["できる限り責任を果たす",2],
+      ["難しい場合は他の人に任せる",1],
+      ["自分の担当でも状況次第で放棄する",0]
+    ]
+  },
+  {
+    category:"忠誠心",
+    question:"仲間との意見が対立した場合、あなたは？",
+    answers:[
+      ["相手の意見を聞き、チーム全体の利益を考える",3],
+      ["話し合って妥協点を探す",2],
+      ["自分の意見を優先する",1],
+      ["対立を避けて関わらない",0]
+    ]
+  },
+
+  // 3 忍耐力
+  {
+    category:"忍耐力",
+    question:"成果がすぐに出ない作業を続けることになったら？",
+    answers:[
+      ["成果が出るまで粘り強く続ける",3],
+      ["目標を小分けにして続ける",2],
+      ["成果が見えないと意欲が下がる",1],
+      ["早い段階で別の方法を探す",0]
+    ]
+  },
+  {
+    category:"忍耐力",
+    question:"単調で退屈な作業が長時間続く場合は？",
+    answers:[
+      ["集中力を保って取り組める",3],
+      ["休憩を挟めば続けられる",2],
+      ["徐々に集中力が落ちる",1],
+      ["長時間続けるのは苦手",0]
+    ]
+  },
+  {
+    category:"忍耐力",
+    question:"何度挑戦しても失敗する場合、あなたは？",
+    answers:[
+      ["原因を分析して何度でも挑戦する",3],
+      ["方法を変えて再挑戦する",2],
+      ["少し時間を置いて考える",1],
+      ["諦めることが多い",0]
+    ]
+  },
+
+  // 4 精神力
+  {
+    category:"精神力",
+    question:"大勢の人が注目する場面で重要な役割を任されたら？",
+    answers:[
+      ["プレッシャーを力に変えて行動する",3],
+      ["緊張しながらも落ち着いて対応する",2],
+      ["緊張で普段の力を出しにくい",1],
+      ["強いプレッシャーを感じて避けたくなる",0]
+    ]
+  },
+  {
+    category:"精神力",
+    question:"大きな失敗をしてしまったとき、あなたは？",
+    answers:[
+      ["すぐに原因を分析し、次に活かす",3],
+      ["反省した後、気持ちを切り替える",2],
+      ["しばらく引きずる",1],
+      ["失敗を思い出して行動しにくくなる",0]
+    ]
+  },
+  {
+    category:"精神力",
+    question:"予想外の困難が連続して起きた場合は？",
+    answers:[
+      ["状況を受け入れて一つずつ対処する",3],
+      ["優先順位を決めて対応する",2],
+      ["焦りながらも何とか対応する",1],
+      ["冷静さを失いやすい",0]
+    ]
+  },
+
+  // 5 冷静さ
+  {
+    category:"冷静さ",
+    question:"突然予定が大きく変更された場合は？",
+    answers:[
+      ["すぐに状況を整理して対応する",3],
+      ["少し考えてから行動する",2],
+      ["戸惑いながら対応する",1],
+      ["混乱して判断が難しくなる",0]
+    ]
+  },
+  {
+    category:"冷静さ",
+    question:"相手から強い口調で批判された場合は？",
+    answers:[
+      ["感情的にならず、内容を整理して受け止める",3],
+      ["冷静に自分の意見を伝える",2],
+      ["感情的になってしまうことがある",1],
+      ["すぐに言い返してしまう",0]
+    ]
+  },
+  {
+    category:"冷静さ",
+    question:"複数の問題が同時に発生した場合は？",
+    answers:[
+      ["重要度と緊急度を整理して対応する",3],
+      ["一つずつ順番に処理する",2],
+      ["目の前の問題から対応する",1],
+      ["何から始めるべきか迷ってしまう",0]
+    ]
+  },
+
+  // 6 秘密保持
+  {
+    category:"秘密保持",
+    question:"友人から他人の個人的な情報を聞いた場合は？",
+    answers:[
+      ["本人の許可なく他人に話さない",3],
+      ["信頼できる人にも基本的に話さない",2],
+      ["話の内容によっては共有する",1],
+      ["話題として他人に話すことがある",0]
+    ]
+  },
+  {
+    category:"秘密保持",
+    question:"自分のスマートフォンやパソコンの情報管理については？",
+    answers:[
+      ["パスワードやプライバシー設定を適切に管理している",3],
+      ["基本的な対策はしている",2],
+      ["あまり意識していない",1],
+      ["ほとんど対策していない",0]
+    ]
+  },
+  {
+    category:"秘密保持",
+    question:"人に聞かれたくない話題について質問された場合は？",
+    answers:[
+      ["必要のない情報は話さない",3],
+      ["相手との関係を考えて回答する",2],
+      ["聞かれたことには基本的に答える",1],
+      ["秘密にすることはあまりない",0]
+    ]
+  },
+
+  // 7 観察力
+  {
+    category:"観察力",
+    question:"初めて訪れた場所では、どのような行動を取る？",
+    answers:[
+      ["周囲の様子や特徴を自然に確認する",3],
+      ["必要な情報を中心に確認する",2],
+      ["目的地だけを確認する",1],
+      ["周囲の環境はあまり気にしない",0]
+    ]
+  },
+  {
+    category:"観察力",
+    question:"友人や家族の様子がいつもと違う場合は？",
+    answers:[
+      ["小さな変化にも気づくことが多い",3],
+      ["明らかな変化には気づく",2],
+      ["指摘されて初めて気づくことがある",1],
+      ["あまり気づかない",0]
+    ]
+  },
+  {
+    category:"観察力",
+    question:"会話中、あなたが意識していることは？",
+    answers:[
+      ["表情、声の調子、話の内容を総合的に見る",3],
+      ["相手の話をよく聞く",2],
+      ["話の内容を中心に聞く",1],
+      ["自分が話すことに集中しがち",0]
+    ]
+  },
+
+  // 8 計画性
+  {
+    category:"計画性",
+    question:"大切な予定がある日の準備は？",
+    answers:[
+      ["前日までに必要な準備を終える",3],
+      ["当日の朝までに準備する",2],
+      ["直前に準備する",1],
+      ["特に計画を立てない",0]
+    ]
+  },
+  {
+    category:"計画性",
+    question:"旅行や遠出をするとき、あなたは？",
+    answers:[
+      ["移動手段、時間、代替案まで考える",3],
+      ["主要な予定と移動手段を決める",2],
+      ["大まかな行き先だけ決める",1],
+      ["ほとんど計画せずに出発する",0]
+    ]
+  },
+  {
+    category:"計画性",
+    question:"予定どおりに物事が進まなくなった場合は？",
+    answers:[
+      ["事前に考えていた別の案に切り替える",3],
+      ["その場で新しい方法を考える",2],
+      ["予定を大幅に変更する",1],
+      ["対応に時間がかかる",0]
+    ]
+  },
+
+  // 9 行動範囲
+  {
+    category:"行動範囲",
+    question:"これまでに生活・通学・仕事・旅行などで訪れた都道府県の数は？",
+    answers:[
+      ["30以上",3],
+      ["20〜29",2],
+      ["10〜19",1],
+      ["1〜9",0]
+    ]
+  },
+  {
+    category:"行動範囲",
+    question:"普段の生活圏から離れた場所へ一人で出かけることは？",
+    answers:[
+      ["頻繁にある",3],
+      ["時々ある",2],
+      ["あまりない",1],
+      ["ほとんどない",0]
+    ]
+  },
+  {
+    category:"行動範囲",
+    question:"初めて訪れる国内の地域へ行くことについて、あなたは？",
+    answers:[
+      ["積極的に行きたい",3],
+      ["機会があれば行きたい",2],
+      ["必要があれば行く",1],
+      ["慣れた場所にいる方が好き",0]
+    ]
+  },
+
+  // 10 海外経験
+  {
+    category:"海外経験",
+    question:"これまでに海外へ渡航した経験は？",
+    answers:[
+      ["5か国以上",3],
+      ["2〜4か国",2],
+      ["1か国",1],
+      ["海外渡航経験はない",0]
+    ]
+  },
+  {
+    category:"海外経験",
+    question:"海外で言葉や文化の違いに直面した場合は？",
+    answers:[
+      ["積極的に現地の習慣を理解し、対応する",3],
+      ["必要に応じて調べながら対応する",2],
+      ["慣れるまで時間がかかる",1],
+      ["できるだけ慣れた環境で過ごしたい",0]
+    ]
+  },
+  {
+    category:"海外経験",
+    question:"飛行機での長時間移動について、あなたは？",
+    answers:[
+      ["慣れており、抵抗はほとんどない",3],
+      ["多少疲れるが問題ない",2],
+      ["少し苦手",1],
+      ["かなり苦手",0]
+    ]
+  },
+
+  // 11 歴史・文化
+  {
+    category:"歴史・文化",
+    question:"日本の歴史について、あなたの関心は？",
+    answers:[
+      ["非常に高く、自分から調べる",3],
+      ["興味があり、時々調べる",2],
+      ["学校で学んだ程度",1],
+      ["あまり関心がない",0]
+    ]
+  },
+  {
+    category:"歴史・文化",
+    question:"神社や寺、日本の伝統文化に触れる機会は？",
+    answers:[
+      ["月に数回以上",3],
+      ["月に1回程度",2],
+      ["年に数回程度",1],
+      ["ほとんどない",0]
+    ]
+  },
+  {
+    category:"歴史・文化",
+    question:"日本の伝統行事や文化について、あなたは？",
+    answers:[
+      ["積極的に参加・体験したい",3],
+      ["機会があれば参加したい",2],
+      ["関心はあるが、あまり参加しない",1],
+      ["特に関心はない",0]
+    ]
+  }
 ];
 
-let current=0;
-let selected=null;
-let responses=[];
-const $=id=>document.getElementById(id);
+const categories = [
+  "規律性","忠誠心","忍耐力","精神力","冷静さ",
+  "秘密保持","観察力","計画性","行動範囲","海外経験",
+  "歴史・文化","記憶力"
+];
 
-function showQuestion(){
- selected=null;
- const q=questions[current];
- $("counter").textContent=
- String(current+1).padStart(2,"0")+" / "+questions.length;
- $("progress").style.width=
- (current/questions.length*100)+"%";
- $("category").textContent="FILE "+String(current+1).padStart(2,"0")+" / "+q.category;
- $("question").textContent=q.question;
- $("answers").innerHTML="";
- $("nextBtn").disabled=true;
- $("nextBtn").textContent=
- current===questions.length-1?"評価結果を見る →":"次へ進む →";
+let current = 0;
+let totalPoints = 0;
+let categoryPoints = {};
+let categoryCounts = {};
+// 記憶試験
+let memoryNumber = "";
+let memoryTimer = null;
+let memoryPoints = 0;
 
- q.answers.forEach((a,i)=>{
-  const btn=document.createElement("button");
-  btn.className="answer";
-  btn.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span>';
-  btn.appendChild(document.createTextNode(a[0]));
-  btn.addEventListener("click",()=>{
-   selected=i;
-   document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));
-   btn.classList.add("selected");
-   $("nextBtn").disabled=false;
+function beginMemory() {
+  memoryNumber = Array.from(
+    {length:8},
+    () => Math.floor(Math.random() * 10)
+  ).join("");
+
+  document.getElementById("memory-intro").classList.add("hidden");
+  document.getElementById("memory-display").classList.remove("hidden");
+  document.getElementById("memory-number").textContent = memoryNumber;
+
+  let remaining = 15;
+  document.getElementById("memory-timer").textContent = remaining;
+
+  memoryTimer = setInterval(() => {
+    remaining--;
+    document.getElementById("memory-timer").textContent = remaining;
+    document.getElementById("memory-progress").style.width =
+      (remaining / 15 * 100) + "%";
+
+    if (remaining <= 0) {
+      clearInterval(memoryTimer);
+
+      document.getElementById("memory-display").classList.add("hidden");
+      document.getElementById("intro").classList.remove("hidden");
+
+      // 最初の説明画面ではなく、通常の質問へ進む準備
+      document.getElementById("intro").classList.add("hidden");
+      document.getElementById("quiz").classList.remove("hidden");
+      showQuestion();
+    }
+  }, 1000);
+}
+categories.forEach(name => {
+  categoryPoints[name] = 0;
+  categoryCounts[name] = 0;
+});
+
+function startQuiz() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("memory-intro").classList.remove("hidden");
+}
+
+function showQuestion() {
+  const q = questions[current];
+  const number = current + 1;
+  const percent = Math.round(number / questions.length * 100);
+
+  document.getElementById("progress-text").textContent =
+    `QUESTION ${String(number).padStart(2,"0")} / ${questions.length}`;
+  document.getElementById("progress-percent").textContent = percent + "%";
+  document.getElementById("progress-bar").style.width = percent + "%";
+  document.getElementById("category").textContent = "評価分野：" + q.category;
+  document.getElementById("question-number").textContent =
+    "QUESTION " + String(number).padStart(2,"0");
+  document.getElementById("question").textContent = q.question;
+
+  const answerArea = document.getElementById("answers");
+  answerArea.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = ["A","B","C","D"][index];
+
+    button.appendChild(letter);
+    button.appendChild(document.createTextNode(answer[0]));
+
+    button.addEventListener("click", () => selectAnswer(answer[1], q.category));
+    answerArea.appendChild(button);
   });
-  $("answers").appendChild(btn);
- });
 }
 
-function showResult(){
- const total=responses.reduce((s,r)=>s+r.points,0);
- const max=questions.length*3;
- const score=Math.round(total/max*100);
+function selectAnswer(points, category) {
+  totalPoints += points;
+  categoryPoints[category] += points;
+  categoryCounts[category]++;
 
- const categories={
-  "行動特性":0,
-  "生活圏・移動経験":0,
-  "海外経験":0,
-  "判断力":0,
-  "観察力":0,
-  "文化・歴史への関心":0,
-  "計画性":0,
-  "秘密保持":0,
-  "柔軟性":0
- };
- responses.forEach(r=>categories[r.category]+=r.points);
+  current++;
 
- const highest=Object.entries(categories)
-  .sort((a,b)=>b[1]-a[1])[0][0];
-
- const types={
-  "行動特性":"状況適応型",
-  "生活圏・移動経験":"広域経験型",
-  "海外経験":"国際経験型",
-  "判断力":"分析判断型",
-  "観察力":"観察重視型",
-  "文化・歴史への関心":"文化探究型",
-  "計画性":"計画遂行型",
-  "秘密保持":"慎重管理型",
-  "柔軟性":"環境適応型"
- };
-
- let rank,comment;
- if(score>=85){
-  rank="S / SPECIAL PROFILE";
-  comment="複数の評価項目で高いスコアを記録。総合的にバランスの取れた回答傾向が確認された。";
- }else if(score>=70){
-  rank="A / HIGH PROFILE";
-  comment="複数の項目で特徴的な回答傾向が見られた。";
- }else if(score>=50){
-  rank="B / STANDARD PROFILE";
-  comment="一定の特徴を持つ回答傾向が確認された。";
- }else{
-  rank="C / GENERAL PROFILE";
-  comment="一般的な回答傾向が中心となった。";
- }
-
- $("score").textContent=score;
- $("rank").textContent=rank;
- $("comment").textContent=comment;
- $("type").textContent=types[highest];
- $("behavior").textContent=highest+"の項目が相対的に高い結果";
- $("experience").textContent=
-  "生活圏・海外経験に関する回答を記録";
- $("report").textContent=
-  "総合スコア "+score+"%。これは架空の選抜シミュレーション結果です。";
-
- $("quiz").classList.add("hidden");
- $("result").classList.remove("hidden");
- $("progress").style.width="100%";
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("memory-test").classList.remove("hidden");
+  }
 }
+function submitMemory() {
+  const answer = document.getElementById("memory-answer").value.trim();
 
-$("startBtn").addEventListener("click",()=>{
- current=0;responses=[];
- $("intro").classList.add("hidden");
- $("quiz").classList.remove("hidden");
- showQuestion();
-});
+  if (!/^\d{8}$/.test(answer)) {
+    alert("8桁の数字を入力してください。");
+    return;
+  }
 
-$("nextBtn").addEventListener("click",()=>{
- if(selected===null)return;
- const q=questions[current];
- responses.push({
-  category:q.category,
-  points:q.answers[selected][1],
-  answer:selected
- });
- current++;
- if(current<questions.length)showQuestion();
- else showResult();
-});
+  // 同じ位置にある数字の一致数を採点
+  let correct = 0;
 
-$("retryBtn").addEventListener("click",()=>{
- $("result").classList.add("hidden");
- $("intro").classList.remove("hidden");
- current=0;responses=[];
-});
+  for (let i = 0; i < 8; i++) {
+    if (answer[i] === memoryNumber[i]) {
+      correct++;
+    }
+  }
+
+  // 8桁すべて正解で3点
+  if (correct >= 8) {
+    memoryPoints = 3;
+  } else if (correct >= 6) {
+    memoryPoints = 2;
+  } else if (correct >= 4) {
+    memoryPoints = 1;
+  } else {
+    memoryPoints = 0;
+  }
+
+  categoryPoints["記憶力"] = memoryPoints;
+  categoryCounts["記憶力"] = 3;
+
+  totalPoints += memoryPoints;
+
+  document.getElementById("memory-test").classList.add("hidden");
+  showResult();
+}
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  // 33問×3点＝99点満点。最低35点、最高100点。
+  const maxPoints = questions.length * 3 + 3;
+  const score = 35 + Math.round((totalPoints / maxPoints) * 65);
+
+  document.getElementById("score").textContent = score;
+
+  let type, description, stamp;
+
+  if (score >= 90) {
+    type = "最上位候補者";
+    description = "総合的に非常に高い評価です。複数の分野で優れた回答が見られました。";
+    stamp = "TOP CANDIDATE";
+  } else if (score >= 80) {
+    type = "有力候補者";
+    description = "多くの分野で安定した評価を獲得しています。高い総合適性が示されています。";
+    stamp = "QUALIFIED";
+  } else if (score >= 70) {
+    type = "候補者";
+    description = "複数の分野で強みが見られます。今後の成長が期待される評価です。";
+    stamp = "CANDIDATE";
+  } else if (score >= 60) {
+    type = "育成候補者";
+    description = "一定の適性が見られます。分野ごとの強みを伸ばす余地があります。";
+    stamp = "UNDER REVIEW";
+  } else if (score >= 50) {
+    type = "選抜保留";
+    description = "分野によって評価に差があります。いくつかの特性を見直す余地があります。";
+    stamp = "PENDING";
+  } else {
+    type = "基礎評価対象";
+    description = "今回の回答では、今後伸ばせる分野が多く見られました。";
+    stamp = "REASSESSMENT";
+  }
+
+  document.getElementById("result-type").textContent = type;
+  document.getElementById("result-description").textContent = description;
+  document.getElementById("stamp").textContent = stamp;
+
+  const resultArea = document.getElementById("category-results");
+  resultArea.innerHTML = "";
+
+  const sorted = categories.map(name => ({
+    name,
+    score: categoryPoints[name],
+    max: categoryCounts[name] * 3,
+    rate: Math.round(categoryPoints[name] / (categoryCounts[name] * 3) * 100)
+  })).sort((a,b) => b.rate - a.rate);
+
+  sorted.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "category-result";
+
+    const head = document.createElement("div");
+    head.className = "category-head";
+
+    const name = document.createElement("span");
+    name.textContent = item.name;
+
+    const value = document.createElement("span");
+    value.textContent = item.rate + " / 100";
+
+    head.appendChild(name);
+    head.appendChild(value);
+
+    const meter = document.createElement("div");
+    meter.className = "meter";
+
+    const fill = document.createElement("div");
+    fill.className = "meter-fill";
+    fill.style.width = item.rate + "%";
+
+    meter.appendChild(fill);
+    row.appendChild(head);
+    row.appendChild(meter);
+    resultArea.appendChild(row);
+  });
+
+  const strongest = sorted.slice(0,3);
+  const weakest = sorted.slice(-2).reverse();
+
+  document.getElementById("report").innerHTML = `
+    <p><strong style="color:#d9bd76">総合評価：</strong>${type}</p>
+    <p>総合スコア：${score}点 / 100点</p>
+    <p><strong style="color:#d9bd76">主な強み：</strong><br>
+    ${strongest.map(x => x.name + "（" + x.rate + "点）").join("・")}</p>
+    <p><strong style="color:#d9bd76">今後の課題：</strong><br>
+    ${weakest.map(x => x.name + "（" + x.rate + "点）").join("・")}</p>
+    <p>全33問の回答をもとに、11分野の評価を集計しました。</p>
+    <p style="color:#a88d50; margin-top:20px">
+    ── END OF REPORT ──<br>
+    JAPAN INTELLIGENCE SERVICE
+    </p>
+  `;
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
 </script>
 </body>
 </html>
