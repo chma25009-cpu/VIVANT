@@ -804,10 +804,6 @@ function beginMemory() {
       clearInterval(memoryTimer);
 
       document.getElementById("memory-display").classList.add("hidden");
-      document.getElementById("intro").classList.remove("hidden");
-
-      // 最初の説明画面ではなく、通常の質問へ進む準備
-      document.getElementById("intro").classList.add("hidden");
       document.getElementById("quiz").classList.remove("hidden");
       showQuestion();
     }
@@ -899,7 +895,7 @@ function submitMemory() {
   }
 
   categoryPoints["記憶力"] = memoryPoints;
-  categoryCounts["記憶力"] = 3;
+  categoryCounts["記憶力"] = 1;
 
   totalPoints += memoryPoints;
 
